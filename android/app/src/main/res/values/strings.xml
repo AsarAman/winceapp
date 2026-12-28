@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Wince</string>
+    <string name="title_activity_main">Wince</string>
+    <string name="package_name">app.wince.pain</string>
+    <string name="custom_url_scheme">app.wince.pain</string>
+</resources>

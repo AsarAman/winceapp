@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Wince</title>
+<meta name="claude:search" content="Wince is a mobile app for showing pain instead of rating it. You paint animated sensations such as burning, stabbing, throbbing and tingling onto a body, play them as sound, and get a short opening line and a five-language card for a doctor. It has a flipbook pain diary. Bold salmon and aubergine poster look. Also: pain tracker, body map, symptom journal.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="stylesheet" href="style.css">
+</head><body>
+<div id="app">
+  <section id="stage" aria-label="Body">
+    <header><h1>Wince</h1>
+      <div class="seg" role="group" aria-label="Side of the body"><button id="vFront" aria-pressed="false">Front</button><button id="vBack" aria-pressed="true">Back</button></div>
+    </header>
+    <canvas id="body" role="img" aria-label="Body with painted pain"></canvas>
+    <p id="hint"></p>
+    <span class="side" id="sideL"></span><span class="side" id="sideR"></span>
+    <div id="zoom" role="group" aria-label="Zoom"></div>
+    <div id="tools">
+      <button id="undo">Undo</button><button id="erase" aria-pressed="false">Erase</button>
+      <select id="byName" aria-label="Add a place by name"></select>
+    </div>
+  </section>
+  <section id="panel">
+    <div class="view" id="paint">
+      <div id="tray" role="group" aria-label="What it feels like"></div>
+      <div id="strength"><label for="str"><b id="strName"></b> <span id="strVal"></span></label><input type="range" id="str" min="1" max="10"></div>
+      <div class="row"><button id="fresh" class="quiet">Start blank</button><button id="next" class="go">Add the details</button></div>
+    </div>
+    <div class="view" id="show" hidden></div>
+    <div class="view" id="diary" hidden></div>
+    <nav><button data-t="paint">Paint</button><button data-t="show">Show</button><button data-t="diary">Diary</button></nav>
+  </section>
+</div>
+<dialog id="sheet" aria-labelledby="sheetT"><form method="dialog">
+  <h2 id="sheetT">What your doctor will ask next</h2>
+  <div id="qs"></div>
+  <label for="note"><b>Anything else</b></label>
+  <textarea id="note" rows="2" maxlength="280" placeholder="What it stops you doing, what you already tried"></textarea>
+  <div class="row"><button class="quiet" value="cancel">Back to painting</button><button class="go" id="save" value="save">Save and show</button></div>
+</form></dialog>
+<script src="body.js"></script><script src="words.js"></script><script src="app.js"></script>
+</body></html>
